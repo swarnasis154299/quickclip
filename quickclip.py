@@ -97,8 +97,9 @@ def main():
     segments = parse_timestamps(text)
     if not segments:
         sys.exit("no valid segments found")
-    cut(video, segments, a.out, a.vertical, a.crf)
+    completed = cut(video, segments, a.out, a.vertical, a.crf)
+    return 0 if completed == len(segments) else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

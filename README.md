@@ -45,6 +45,8 @@ python quickclip.py                                     # asks for input
 
 Clips are saved as `<video>_cut_01.mp4`, `<video>_cut_02.mp4`, … in `cuts/`, or in the folder you pass to `--out`. Running it again with the same names replaces the old clips.
 
+The command exits with status `1` if any requested clip fails, but still attempts the remaining clips.
+
 ## Contributing
 
 New contributors are welcome, and this is a small codebase to start with. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set it up, test a change and send a pull request.
