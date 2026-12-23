@@ -54,11 +54,27 @@ def parse_timestamps(text: str):
     return segments
 
 
+def video_duration(video):
+    """Length of the video in seconds, or None if ffprobe can't tell."""
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                            "-of", "default=noprint_wrappers=1:nokey=1", video],
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        return float(r.stdout.decode().strip()) if r.returncode == 0 else None
+    except (OSError, ValueError):
+        return None
+
+
 def cut(video, segments, out_dir="cuts", vertical=False, crf=18):
     os.makedirs(out_dir, exist_ok=True)
     base = os.path.splitext(os.path.basename(video))[0]
     ok = 0
+    duration = video_duration(video)
     for i, (start, end) in enumerate(segments, 1):
+        if duration is not None and start >= duration:
+            print(f"[{i}/{len(segments)}] skipping {start:.2f}s -> {end:.2f}s: "
+                  f"the video is only {duration:.2f}s long")
+            continue
         out = os.path.join(out_dir, f"{base}_cut_{i:02d}.mp4")
         cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", str(start), "-to", str(end), "-i", video]
         if vertical:
