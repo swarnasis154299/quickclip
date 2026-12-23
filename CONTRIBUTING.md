@@ -24,7 +24,15 @@ If you don't have ffmpeg, quickclip downloads it the first time it runs.
 
 ## Test a change
 
-There is no automated test suite yet. Make a two-minute test video and cut it:
+From the repository root, install pytest and run the timestamp parser tests:
+
+```bash
+python -m pip install pytest
+python -m pytest tests/test_timestamps.py
+```
+
+These tests do not need FFmpeg or a video file. For changes to clip output,
+also make a two-minute test video and cut it:
 
 ```bash
 ffmpeg -f lavfi -i testsrc2=s=1280x720:r=30:d=120 -f lavfi -i sine=440:d=120 -shortest test.mp4
