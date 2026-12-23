@@ -63,7 +63,7 @@ def cut(video, segments, out_dir="cuts", vertical=False, crf=18):
         cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", str(start), "-to", str(end), "-i", video]
         if vertical:
             # centre-crop to 9:16 and scale to 1080x1920 for Shorts / Reels / TikTok
-            cmd += ["-vf", "crop='min(iw,ih*9/16)':ih,scale=1080:1920"]
+            cmd += ["-vf", "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)',scale=1080:1920,setsar=1"]
         cmd += ["-c:v", "libx264", "-crf", str(crf), "-preset", "fast",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-y", out]
         print(f"[{i}/{len(segments)}] {start:.2f}s -> {end:.2f}s")
